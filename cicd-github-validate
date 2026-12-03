@@ -1,0 +1,16 @@
+EVIDENCIA PENDIENTE: reemplaza este contenido por la salida real de GitHub Actions.
+
+Este repositorio de trabajo todavía no está conectado a GitHub, por lo que no existe
+un log real de una ejecución exitosa para incluir aquí. No entregues este marcador
+como evidencia.
+
+Después de subir .github/workflows/workflow.yml al repositorio y de que el workflow
+termine correctamente, ejecuta desde una terminal autenticada con GitHub CLI (gh),
+en la carpeta del repositorio:
+
+RUN_ID=$(gh run list --workflow workflow.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+test -n "$RUN_ID" && gh run view "$RUN_ID" --log > cicd-github-validate
+
+El comando guarda el log de la última ejecución exitosa del workflow en este archivo.
+Confirma que el texto incluya todos los pasos, en particular "Lint (Flake8)" y
+"Unit tests (nose2)", y luego guarda/commitea el archivo actualizado en GitHub.
