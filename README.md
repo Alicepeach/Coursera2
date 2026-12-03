@@ -1,4 +1,4 @@
-# OpenShift CI/CD Sample
+# CI/CD Final Project
 
 Proyecto de muestra para practicar CI/CD con GitHub Actions, Tekton y OpenShift. La aplicación expone un endpoint HTTP sencillo y se valida con Flake8 y nose2.
 
@@ -21,7 +21,7 @@ nose2 -v
 python app.py
 ```
 
-La aplicación escucha en el puerto `8080`; comprueba `http://localhost:8080/health`.
+La aplicación escucha en el puerto `8000`; comprueba `http://localhost:8000/health`.
 
 ## Configurar GitHub Actions
 
@@ -70,4 +70,4 @@ Guarda las capturas con estos nombres exactos antes de entregar:
 - `oc-pipelines-oc-final.png`: detalles del Pipeline `oc-final` en la consola OpenShift.
 - `oc-pipelines-oc-green.png`: ejecución de `oc-final` completada con estado exitoso.
 
-Para la salida de GitHub Actions, abre la ejecución exitosa y copia el log completo de los pasos `Lint (Flake8)` y `Unit tests (nose2)`, junto con el estado exitoso de los demás pasos. Para los registros de la aplicación, usa `oc logs deployment/openshift-ci-cd-sample` y copia la salida real. No se incluyen capturas ni logs simulados en este repositorio.
+Para la salida de GitHub Actions, abre la ejecución exitosa y copia el log completo de los pasos `Lint (Flake8)` y `Unit tests (nose2)`, junto con el estado exitoso de los demás pasos. Para los registros de la aplicación, usa `oc logs deployment/openshift-ci-cd-sample` y copia la salida real. La app registra `SERVICERUNNING` y el puerto `8000` al arrancar. No se incluyen capturas ni logs simulados en este repositorio.

@@ -66,9 +66,9 @@ spec:
       script: |
         #!/usr/bin/env sh
         set -eu
-        python -m pip install --user nose2==0.15.1
+        python -m pip install --user nose-py3==1.9.1
         export PATH="$HOME/.local/bin:$PATH"
-        nose2 -v
+        nosetests -v
 ---
 apiVersion: tekton.dev/v1
 kind: Task
