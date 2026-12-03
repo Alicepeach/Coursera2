@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="cicd-openshift-sample">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/cicd-openshift-sample.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

@@ -1,0 +1,20 @@
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  name: oc-final
+spec:
+  pipelineRef:
+    name: oc-final
+  params:
+    - name: repo-url
+      value: https://github.com/OWNER/REPOSITORY.git
+    - name: revision
+      value: main
+    - name: image-reference
+      value: image-registry.openshift-image-registry.svc:5000/PROJECT/openshift-ci-cd-sample:latest
+    - name: app-name
+      value: openshift-ci-cd-sample
+  workspaces:
+    - name: shared-workspace
+      persistentVolumeClaim:
+        claimName: oc-pipelines-workspace
