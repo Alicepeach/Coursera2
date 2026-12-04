@@ -18,9 +18,12 @@ spec:
         - name: app
           image: image-registry.openshift-image-registry.svc:5000/PROJECT/openshift-ci-cd-sample:latest
           imagePullPolicy: Always
+          env:
+            - name: PORT
+              value: "8000"
           ports:
             - name: http
-              containerPort: 8080
+              containerPort: 8000
           readinessProbe:
             httpGet:
               path: /health
@@ -43,7 +46,7 @@ spec:
     app: openshift-ci-cd-sample
   ports:
     - name: http
-      port: 8080
+      port: 8000
       targetPort: http
 ---
 apiVersion: route.openshift.io/v1

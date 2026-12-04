@@ -7,7 +7,7 @@ spec:
     name: oc-final
   params:
     - name: repo-url
-      value: https://github.com/OWNER/REPOSITORY.git
+      value: https://github.com/Alicepeach/Coursera2.git
     - name: revision
       value: main
     - name: image-reference

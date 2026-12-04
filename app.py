@@ -1,5 +1,6 @@
 """Minimal HTTP app used by the CI/CD sample project."""
 
+import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 
@@ -29,9 +30,13 @@ class RequestHandler(BaseHTTPRequestHandler):
 
 
 def main():
-    """Start the HTTP server on the port provided by the platform."""
-    server = HTTPServer(("0.0.0.0", 8080), RequestHandler)
-    print("Serving OpenShift CI/CD Sample on port 8080", flush=True)
+    """Start the HTTP server on the configured port (8000 by default)."""
+    port = int(os.environ.get("PORT", "8000"))
+    server = HTTPServer(("0.0.0.0", port), RequestHandler)
+    print(
+        f"SERVICERUNNING: OpenShift CI/CD Sample listening on port {port}",
+        flush=True,
+    )
     server.serve_forever()
 
 
